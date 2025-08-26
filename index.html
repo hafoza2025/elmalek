@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tag ElMalek - نظام إدارة المبيعات والاتفاقات</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <h2>Tag ElMalek</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="#" class="nav-item" data-section="sales">
+                <i class="fas fa-shopping-cart"></i>
+                <span>المبيعات</span>
+            </a>
+            <a href="#" class="nav-item" data-section="contracts">
+                <i class="fas fa-file-contract"></i>
+                <span>الاتفاقات</span>
+            </a>
+            <a href="#" class="nav-item" data-section="customers">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+            </a>
+            <a href="#" class="nav-item" data-section="products">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+            </a>
+            <a href="#" class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">لوحة التحكم</h1>
+            </div>
+            <div class="header-right">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="User Avatar">
+                    <span>مدير النظام</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>إجمالي المبيعات</h3>
+                        <p class="stat-number" id="total-sales">0 ج.م</p>
+                        <span class="stat-change positive">+12% من الشهر الماضي</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>الاتفاقات النشطة</h3>
+                        <p class="stat-number" id="active-contracts">0</p>
+                        <span class="stat-change positive">+5 هذا الأسبوع</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>العملاء الجدد</h3>
+                        <p class="stat-number" id="new-customers">0</p>
+                        <span class="stat-change positive">+8 هذا الشهر</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>نسبة النمو</h3>
+                        <p class="stat-number">15%</p>
+                        <span class="stat-change positive">مقارنة بالعام الماضي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="recent-activities">
+                    <h3>الأنشطة الحديثة</h3>
+                    <div id="recent-activities-list">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales Section -->
+        <section id="sales" class="section">
+            <div class="section-header">
+                <h2>إدارة المبيعات</h2>
+                <button class="btn btn-primary" onclick="openModal('saleModal')">
+                    <i class="fas fa-plus"></i>
+                    إضافة مبيعة جديدة
+                </button>
+            </div>
+
+            <div class="data-table-container">
+                <table class="data-table" id="sales-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الفاتورة</th>
+                            <th>العميل</th>
+                            <th>المنتج</th>
+                            <th>الكمية</th>
+                            <th>المبلغ</th>
+                            <th>التاريخ</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-tbody">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Contracts Section -->
+        <section id="contracts" class="section">
+            <div class="section-header">
+                <h2>إدارة الاتفاقات</h2>
+                <button class="btn btn-primary" onclick="openModal('contractModal')">
+                    <i class="fas fa-plus"></i>
+                    إضافة اتفاق جديد
+                </button>
+            </div>
+
+            <div class="data-table-container">
+                <table class="data-table" id="contracts-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الاتفاق</th>
+                            <th>العميل</th>
+                            <th>نوع الاتفاق</th>
+                            <th>القيمة</th>
+                            <th>تاريخ البداية</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contracts-tbody">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Customers Section -->
+        <section id="customers" class="section">
+            <div class="section-header">
+                <h2>إدارة العملاء</h2>
+                <button class="btn btn-primary" onclick="openModal('customerModal')">
+                    <i class="fas fa-plus"></i>
+                    إضافة عميل جديد
+                </button>
+            </div>
+
+            <div class="data-table-container">
+                <table class="data-table" id="customers-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>رقم الهاتف</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>العنوان</th>
+                            <th>إجمالي المشتريات</th>
+                            <th>تاريخ التسجيل</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-tbody">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section">
+            <div class="section-header">
+                <h2>إدارة المنتجات</h2>
+                <button class="btn btn-primary" onclick="openModal('productModal')">
+                    <i class="fas fa-plus"></i>
+                    إضافة منتج جديد
+                </button>
+            </div>
+
+            <div class="data-table-container">
+                <table class="data-table" id="products-table">
+                    <thead>
+                        <tr>
+                            <th>اسم المنتج</th>
+                            <th>الكود</th>
+                            <th>السعر</th>
+                            <th>الكمية المتاحة</th>
+                            <th>الفئة</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <h2>التقارير والإحصائيات</h2>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>تقرير المبيعات الشهرية</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+                <div class="report-card">
+                    <h3>أفضل المنتجات مبيعاً</h3>
+                    <canvas id="productsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <h2>إعدادات النظام</h2>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <h3>إعدادات بوت التليجرام</h3>
+                    <form id="telegram-settings">
+                        <div class="form-group">
+                            <label>رمز البوت (Bot Token):</label>
+                            <input type="text" id="bot-token" placeholder="أدخل رمز البوت">
+                        </div>
+                        <div class="form-group">
+                            <label>معرف الدردشة (Chat ID):</label>
+                            <input type="text" id="chat-id" placeholder="أدخل معرف الدردشة">
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="saveTelegramSettings()">
+                            حفظ الإعدادات
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="testTelegramConnection()">
+                            اختبار الاتصال
+                        </button>
+                    </form>
+                </div>
+
+                <div class="setting-card">
+                    <h3>نسخ احتياطية</h3>
+                    <button class="btn btn-primary" onclick="exportData()">
+                        <i class="fas fa-download"></i>
+                        تصدير البيانات
+                    </button>
+                    <button class="btn btn-secondary" onclick="importData()">
+                        <i class="fas fa-upload"></i>
+                        استيراد البيانات
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <!-- Sale Modal -->
+    <div id="saleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('saleModal')">&times;</span>
+            <h2>إضافة مبيعة جديدة</h2>
+            <form id="sale-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>العميل:</label>
+                        <select id="sale-customer" required>
+                            <option value="">اختر العميل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المنتج:</label>
+                        <select id="sale-product" required>
+                            <option value="">اختر المنتج</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الكمية:</label>
+                        <input type="number" id="sale-quantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر:</label>
+                        <input type="number" id="sale-price" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات:</label>
+                    <textarea id="sale-notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">إضافة المبيعة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contract Modal -->
+    <div id="contractModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('contractModal')">&times;</span>
+            <h2>إضافة اتفاق جديد</h2>
+            <form id="contract-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>العميل:</label>
+                        <select id="contract-customer" required>
+                            <option value="">اختر العميل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الاتفاق:</label>
+                        <select id="contract-type" required>
+                            <option value="">اختر النوع</option>
+                            <option value="خدمات">خدمات</option>
+                            <option value="توريد">توريد</option>
+                            <option value="صيانة">صيانة</option>
+                            <option value="استشارات">استشارات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>القيمة:</label>
+                        <input type="number" id="contract-value" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المدة (بالشهور):</label>
+                        <input type="number" id="contract-duration" min="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تاريخ البداية:</label>
+                        <input type="date" id="contract-start" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الانتهاء:</label>
+                        <input type="date" id="contract-end" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>تفاصيل الاتفاق:</label>
+                    <textarea id="contract-details" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">إضافة الاتفاق</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('customerModal')">&times;</span>
+            <h2>إضافة عميل جديد</h2>
+            <form id="customer-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل:</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف:</label>
+                        <input type="tel" id="customer-phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني:</label>
+                        <input type="email" id="customer-email">
+                    </div>
+                    <div class="form-group">
+                        <label>الشركة:</label>
+                        <input type="text" id="customer-company">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>العنوان:</label>
+                    <textarea id="customer-address" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">إضافة العميل</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('productModal')">&times;</span>
+            <h2>إضافة منتج جديد</h2>
+            <form id="product-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المنتج:</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كود المنتج:</label>
+                        <input type="text" id="product-code" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>السعر:</label>
+                        <input type="number" id="product-price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الكمية:</label>
+                        <input type="number" id="product-stock" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الفئة:</label>
+                        <select id="product-category" required>
+                            <option value="">اختر الفئة</option>
+                            <option value="إلكترونيات">إلكترونيات</option>
+                            <option value="ملابس">ملابس</option>
+                            <option value="أدوات منزلية">أدوات منزلية</option>
+                            <option value="كتب">كتب</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحد الأدنى للمخزون:</label>
+                        <input type="number" id="product-min-stock" min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>وصف المنتج:</label>
+                    <textarea id="product-description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">إضافة المنتج</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
